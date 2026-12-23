@@ -1,37 +1,117 @@
-## Yang sudah ada
+# Facegram
+
+Facegram adalah aplikasi media sosial sederhana untuk berbagi foto dan caption, mengikuti pengguna lain, serta melihat postingan di newsfeed.
+
+## Fitur
+
+- Registrasi dan login menggunakan username dan password.
+- Membuat postingan dengan gambar dan caption opsional.
+- Melihat postingan sendiri dan postingan dari akun yang diikuti.
+- Menghapus postingan milik sendiri.
+- Endpoint API untuk follow, unfollow, dan melihat daftar following.
+
+Halaman Profile dan tampilan Following masih perlu dihubungkan sepenuhnya ke API.
+
+## Screenshot
+
+### Login
+
+![Halaman login Facegram](result/login.png)
+
+### Register
+
+![Halaman registrasi Facegram](result/register.png)
+
+### Newsfeed
+
+![Halaman newsfeed Facegram](result/newsfeed.png)
+
+### Buat Post
+
+![Halaman buat post Facegram](result/createpost.png)
+
+### Following
+
+![Halaman Following Facegram](result/following.png)
+
+### Profile
+
+![Halaman Profile Facegram](result/follower.png)
+
+## Teknologi
+
+- Backend: Laravel 13 dan Laravel Sanctum.
+- Frontend: React, Vite, dan Axios.
+- Database default: SQLite.
+
+## Persyaratan
+
+- PHP 8.3 atau lebih baru dan Composer.
+- Node.js dan npm.
+
+## Menjalankan aplikasi
 
 ### Backend
-- Project Laravel dan Sanctum sudah tersedia.
-- Model `User`, `Post`, dan `Follow` serta migration database sudah dibuat.
-- Controller `AuthController`, `PostController`, dan `FollowController` sudah dibuat dan diisi.
-- Route dasar untuk auth, post, dan follow tersedia di `backend/routes/api.php`.
+
+Buka terminal di folder backend:
+
+```powershell
+cd backend
+composer install
+```
+
+Jika file `.env` belum ada, salin dari `.env.example`, lalu jalankan:
+
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+php artisan key:generate
+php artisan migrate
+php artisan storage:link
+php artisan serve --host=127.0.0.1 --port=8000
+```
+
+API akan tersedia di `http://localhost:8000/api`.
 
 ### Frontend
-- Project React + Vite, routing dasar, CSS, dan konfigurasi Axios tersedia.
-- Halaman Login, Register, Newsfeed, dan Profile sudah dibuat.
 
-## Yang belum selesai
+Buka terminal baru dari folder project:
 
-### Backend
-- Migration users perlu kolom `username` dan `is_private`.
-- Migration posts perlu memakai nama kolom `image_path` dan definisi timestamp yang benar.
-- Migration follows masih memiliki typo pada `cascadeOnDelete`, `default`, dan kolom `following_id` di unique constraint.
-- Relasi model `User` perlu diperbaiki: `posts()` harus terkait ke `Post`, dan `following()` belum tersedia.
-- Endpoint logout belum didaftarkan pada routes.
-- Endpoint dan migrasi belum diverifikasi melalui pengujian end-to-end.
+```powershell
+cd frontend
+npm install
+npm run dev
+```
 
-### Frontend
-- Newsfeed masih berupa contoh statis dan belum mengambil post dari API.
-- Newsfeed masih memiliki masalah import, pemanggilan API, dan JSX; build perlu diperbaiki dan dijalankan sampai berhasil.
-- URL request auth belum mencantumkan prefix `/v1` yang digunakan backend.
-- Halaman Create Post dan Following belum dibuat.
-- Profile belum terhubung ke API, dan route guard belum tersedia.
-- Upload gambar dan pengelolaan token/logout belum teruji dari frontend sampai backend.
+Buka alamat Vite yang ditampilkan di terminal, biasanya `http://localhost:5173`.
 
-## Langkah berikutnya
+## Endpoint API utama
 
-1. Perbaiki migration dan relasi model backend.
-2. Pastikan route serta endpoint auth/post/follow berjalan.
-3. Perbaiki Newsfeed agar mengambil data dari API dan lolos build.
-4. Buat halaman Create Post dan Following, lalu sambungkan seluruh halaman ke API.
-5. Uji alur register, login, upload post, feed, follow, dan logout.
+Semua endpoint menggunakan prefix `/api/v1`. Endpoint selain register dan login membutuhkan token Bearer dari proses login.
+
+| Method | Endpoint | Keterangan |
+| --- | --- | --- |
+| `POST` | `/auth/register` | Membuat akun baru |
+| `POST` | `/auth/login` | Login dan mendapatkan token |
+| `GET` | `/posts` | Mengambil newsfeed |
+| `POST` | `/posts` | Membuat postingan |
+| `DELETE` | `/posts/{id}` | Menghapus postingan sendiri |
+| `GET` | `/following` | Melihat daftar akun yang diikuti |
+| `POST` | `/users/{username}/follow` | Mengikuti akun |
+| `DELETE` | `/users/{username}/unfollow` | Berhenti mengikuti akun |
+
+Untuk membuat postingan, kirim `multipart/form-data` dengan field `image` bertipe file (maksimal 2 MB). Field `caption` bersifat opsional. Biarkan klien HTTP mengatur header `Content-Type` multipart beserta boundary-nya.
+
+## Pemeriksaan
+
+Jalankan perintah berikut untuk memeriksa frontend dan backend:
+
+```powershell
+cd frontend
+npm run lint
+npm run build
+```
+
+```powershell
+cd backend
+php artisan test
+```
