@@ -7,14 +7,17 @@ use Illuminate\Database\Eloquent\Model;
 class Follow extends Model
 {
         protected $fillable = [
-        'user_id',
         'following_id',
         'follower_id',
-         'status',
+        'status',
     ];
 
-    public function user(): BelongsTo
+    public function follower()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'follower_id');
+    }
+    public function following()
+    {
+        return $this->belongsTo(User::class, 'following_id');
     }
 }
