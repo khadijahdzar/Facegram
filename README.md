@@ -10,7 +10,7 @@ Facegram adalah aplikasi media sosial sederhana untuk berbagi foto dan caption, 
 - Menghapus postingan milik sendiri.
 - Endpoint API untuk follow, unfollow, dan melihat daftar following.
 
-Halaman Profile dan tampilan Following masih perlu dihubungkan sepenuhnya ke API.
+
 
 ## Screenshot
 
