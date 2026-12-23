@@ -1,0 +1,27 @@
+$kind: http-request
+description: Login dengan username & password. Token otomatis disimpan ke collection variable `token` jika berhasil.
+url: "{{host}}/api/v1/auth/login"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "username": "andi.pratama",
+      "password": "Andi2026"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      if (pm.response.code === 200) {
+          var json = pm.response.json();
+          if (json.data && json.data.token) {
+              pm.collectionVariables.set('token', json.data.token);
+          } else if (json.token) {
+              pm.collectionVariables.set('token', json.token);
+          }
+      }
+    language: text/javascript
+order: 2000

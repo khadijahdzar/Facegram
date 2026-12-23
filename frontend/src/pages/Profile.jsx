@@ -1,31 +1,28 @@
-import { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
-import api from '../api/axios.js';
-import '../assets/Style.css';
+import { Link } from 'react-router-dom';
+import '../assets/style.css';
 
 function Profile() {
-    const [username, SetUsername] = useState('');
-    const [followers, SetFollowers] =useState('');
-    const [following, SetFollowing] = useState('');
-    const [posts, SetPosts] = useState('');
-
-    const handleSubmit =async (e) => {
-        e.preventDeafult();
-        setError('');
-
-        try {
-            const res = await api.post('/auth/profile', {
-                username,
-                followers,
-                following,
-                posts,
-            });
-
-            localStorage.setItem('token', res.data.data.token);
-            Navigate('/feed');
-        } catch (err) {
-            setError('Username atau password salah');
-        }
-    };
+    return (
+        <div>
+            <div className="top-bar">
+                <h1>Facegram</h1>
+                <div>
+                    <Link to="/newsfeed">Feed</Link>
+                    <Link to="/createpost">Create Post</Link>
+                    <Link to="/profile">Profile</Link>
+                    <Link to="/following">Following</Link>
+                    <Link to="/login">Logout</Link>
+                </div>
+            </div>
+            <div className="l-wrap">
+                <div className="l-main-article">
+                    <h2 className="page-title">Profile</h2>
+                    <div className="alert alert-info">Profil pengguna akan ditampilkan di sini.</div>
+                </div>
+            </div>
+        </div>
+    );
 }
+
+export default Profile;
 

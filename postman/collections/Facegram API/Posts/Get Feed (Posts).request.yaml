@@ -1,0 +1,8 @@
+$kind: http-request
+description: "Mengambil feed: post milik sendiri + post dari user yang diikuti (status accepted). Konten akun private hanya muncul jika sudah accepted."
+url: "{{host}}/api/v1/posts"
+method: GET
+headers:
+  Accept: application/json
+  Authorization: Bearer {{token}}
+order: 2000

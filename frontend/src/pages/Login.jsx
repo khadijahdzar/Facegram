@@ -14,15 +14,15 @@ function Login() {
     setError('');
 
     try {
-      const res = await api.post('/auth/login', {
+      const res = await api.post('/v1/auth/login', {
         username,
         password,
       });
 
       // simpan token
       localStorage.setItem('token', res.data.data.token);
-      navigate('/feed');         // pindah ke halaman feed
-    } catch (err) {
+      navigate('/newsfeed');
+    } catch {
       setError('Username atau password salah');
     }
   };

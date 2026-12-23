@@ -1,0 +1,8 @@
+$kind: http-request
+description: Hapus post. Hanya pemilik post yang boleh menghapus (ownership check). Ganti {id} sesuai post yang dimiliki user login.
+url: "{{host}}/api/v1/posts/1"
+method: DELETE
+headers:
+  Accept: application/json
+  Authorization: Bearer {{token}}
+order: 3000

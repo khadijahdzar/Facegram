@@ -1,0 +1,8 @@
+$kind: http-request
+description: Daftar user yang sedang diikuti oleh user yang login (biasanya hanya yang status accepted, tergantung implementasi).
+url: "{{host}}/api/v1/following"
+method: GET
+headers:
+  Accept: application/json
+  Authorization: Bearer {{token}}
+order: 3000

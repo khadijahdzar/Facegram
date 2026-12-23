@@ -15,9 +15,8 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->text('caption')->nullable();
-            $table->string('image-path');
-	        $table->created_at()->timestamp();		
-	        $table->updated_at()->timestamp();
+            $table->string('image_path');
+            $table->timestamps();
         });
     }
 

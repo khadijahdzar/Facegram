@@ -1,0 +1,8 @@
+$kind: http-request
+description: Unfollow user (hapus relasi follow).
+url: "{{host}}/api/v1/users/siti.rahma/unfollow"
+method: DELETE
+headers:
+  Accept: application/json
+  Authorization: Bearer {{token}}
+order: 2000

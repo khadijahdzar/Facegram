@@ -23,16 +23,16 @@ function Register() {
     }
 
     try {
-      const res = await api.post('/auth/register', {
+      const res = await api.post('/v1/auth/register', {
         username,
-        fullname,
+        name: fullname,
         email,
         password,
-        privateAccount,
+        is_private: privateAccount,
       });
 
       localStorage.setItem('token', res.data.data.token);
-      navigate('/feed');
+      navigate('/newsfeed');
     } catch (err) {
       setError(err.response?.data?.message || 'Registrasi gagal');
     }

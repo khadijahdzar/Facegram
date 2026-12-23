@@ -10,7 +10,7 @@ class Post extends Model
     protected $fillable = [
         'user_id',
         'caption',
-        'image-path',
+        'image_path',
     ];
 
     public function user(): BelongsTo
