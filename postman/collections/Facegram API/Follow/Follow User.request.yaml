@@ -1,8 +1,0 @@
-$kind: http-request
-description: Follow user. Jika target is_private=true → status = pending. Jika publik → status = accepted. Tidak boleh follow diri sendiri.
-url: "{{host}}/api/v1/users/siti.rahma/follow"
-method: POST
-headers:
-  Accept: application/json
-  Authorization: Bearer {{token}}
-order: 1000
